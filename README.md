@@ -47,16 +47,13 @@ Drawing is not antialiased (so fill leaves no halos); text is.
 
 ## Install
 
-Arch Linux and derivatives, from the AUR:
+Needs `gtk4`; to build, also `base-devel`, `pkgconf` and `gettext` (on Arch). An AUR package is on the way.
 ```sh
-paru -S quickpaint      # or: yay -S quickpaint
-```
-
-From source (needs `gtk4`, and `base-devel`, `pkgconf`, `gettext` to build):
-```sh
+git clone https://github.com/TheTasteOfBeacon/quickpaint && cd quickpaint
 make && sudo make install                               # /usr/local
-make PREFIX=~/.local && make PREFIX=~/.local install    # per user, no sudo
+make PREFIX=~/.local && make PREFIX=~/.local install    # or per user, no sudo
 ```
+`make uninstall` (with the same `PREFIX`) removes it.
 
 ## Translations
 Strings live in `po/`. After changing strings in the code, `make pot` refreshes `po/quickpaint.pot` and merges it into
