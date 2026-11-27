@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Quick Paint
+GenericName=Paint Program
+GenericName[it]=Programma di disegno
+Comment=Draw on a blank sheet, with the basic tools of a classic paint program
+Comment[it]=Disegna su un foglio bianco, con gli strumenti di base di un classico programma di disegno
+Exec=quickpaint %U
+Icon=io.github.TheTasteOfBeacon.QuickPaint
+Terminal=false
+Categories=Graphics;2DGraphics;RasterGraphics;GTK;
+Keywords=paint;draw;drawing;image;pencil;brush;
+Keywords[it]=paint;disegno;disegnare;immagine;matita;pennello;
+MimeType=image/png;image/jpeg;image/bmp;image/gif;image/tiff;image/webp;
+StartupNotify=true

@@ -1,0 +1,236 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Quick Paint package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Quick Paint\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 17:12+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: quickpaint.c:24
+msgid "Select (Ctrl+A for all, drag to move)"
+msgstr ""
+
+#: quickpaint.c:24
+msgid "Pencil"
+msgstr ""
+
+#: quickpaint.c:24
+msgid "Brush"
+msgstr ""
+
+#: quickpaint.c:24
+msgid "Eraser (color 2)"
+msgstr ""
+
+#: quickpaint.c:25
+msgid "Fill"
+msgstr ""
+
+#: quickpaint.c:25
+msgid "Color picker"
+msgstr ""
+
+#: quickpaint.c:25
+msgid "Text"
+msgstr ""
+
+#: quickpaint.c:25
+msgid "Line (Shift: 45° steps)"
+msgstr ""
+
+#: quickpaint.c:26
+msgid "Rectangle (Shift: square)"
+msgstr ""
+
+#: quickpaint.c:26
+msgid "Ellipse (Shift: circle)"
+msgstr ""
+
+#: quickpaint.c:126 quickpaint.c:1004
+msgid "Untitled"
+msgstr ""
+
+#: quickpaint.c:145
+#, c-format
+msgid "    selection %d × %d"
+msgstr ""
+
+#: quickpaint.c:862
+msgid "Could not open the image"
+msgstr ""
+
+#: quickpaint.c:916
+msgid "Could not save the image"
+msgstr ""
+
+#: quickpaint.c:947
+msgid "Images"
+msgstr ""
+
+#: quickpaint.c:955
+msgid "Save As"
+msgstr ""
+
+#: quickpaint.c:957
+msgid "Untitled.png"
+msgstr ""
+
+#: quickpaint.c:983
+msgid "Open Image"
+msgstr ""
+
+#: quickpaint.c:1005
+#, c-format
+msgid "Save changes to “%s”?"
+msgstr ""
+
+#: quickpaint.c:1007
+msgid "Cancel"
+msgstr ""
+
+#: quickpaint.c:1007
+msgid "Don’t Save"
+msgstr ""
+
+#: quickpaint.c:1007 quickpaint.c:1299
+msgid "Save"
+msgstr ""
+
+#: quickpaint.c:1210
+msgid "Color 2"
+msgstr ""
+
+#: quickpaint.c:1210
+msgid "Color 1"
+msgstr ""
+
+#: quickpaint.c:1292
+msgid "New (Ctrl+N)"
+msgstr ""
+
+#: quickpaint.c:1293
+msgid "Open (Ctrl+O)"
+msgstr ""
+
+#: quickpaint.c:1294
+msgid "Save (Ctrl+S)"
+msgstr ""
+
+#: quickpaint.c:1295
+msgid "Undo (Ctrl+Z)"
+msgstr ""
+
+#: quickpaint.c:1296
+msgid "Redo (Ctrl+Y)"
+msgstr ""
+
+#: quickpaint.c:1298
+msgid "New"
+msgstr ""
+
+#: quickpaint.c:1298
+msgid "Open…"
+msgstr ""
+
+#: quickpaint.c:1299
+msgid "Save As…"
+msgstr ""
+
+#: quickpaint.c:1301
+msgid "Cut"
+msgstr ""
+
+#: quickpaint.c:1301
+msgid "Copy"
+msgstr ""
+
+#: quickpaint.c:1302
+msgid "Paste"
+msgstr ""
+
+#: quickpaint.c:1302
+msgid "Select All"
+msgstr ""
+
+#: quickpaint.c:1303
+msgid "Delete Selection"
+msgstr ""
+
+#: quickpaint.c:1304
+msgid "Crop to Selection"
+msgstr ""
+
+#: quickpaint.c:1305
+msgid "Rotate Right"
+msgstr ""
+
+#: quickpaint.c:1305
+msgid "Rotate Left"
+msgstr ""
+
+#: quickpaint.c:1306
+msgid "Flip Horizontally"
+msgstr ""
+
+#: quickpaint.c:1307
+msgid "Flip Vertically"
+msgstr ""
+
+#: quickpaint.c:1308
+msgid "Zoom In"
+msgstr ""
+
+#: quickpaint.c:1308
+msgid "Zoom Out"
+msgstr ""
+
+#: quickpaint.c:1309
+msgid "Actual Size"
+msgstr ""
+
+#: quickpaint.c:1310
+msgid "Quit"
+msgstr ""
+
+#: quickpaint.c:1342
+msgid "Size of brush, eraser, lines and shapes"
+msgstr ""
+
+#: quickpaint.c:1347
+msgid "Outline"
+msgstr ""
+
+#: quickpaint.c:1347
+msgid "Outline + fill"
+msgstr ""
+
+#: quickpaint.c:1348
+msgid "Fill only"
+msgstr ""
+
+#: quickpaint.c:1349
+msgid "Shapes: outline in color 1, fill in color 2"
+msgstr ""
+
+#: quickpaint.c:1371
+msgid "Color 2 (right click, eraser, background) - click to change"
+msgstr ""
+
+#: quickpaint.c:1372
+msgid "Color 1 (left click) - click to change"
+msgstr ""
+
+#: quickpaint.c:1427
+msgid "Type and press Enter"
+msgstr ""
