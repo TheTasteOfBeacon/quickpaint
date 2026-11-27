@@ -1,6 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Quick Paint\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 17:23+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: TheTasteOfBeacon\n"
 "Language-Team: Italian\n"
@@ -11,8 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: quickpaint.c:24
-msgid "Select (Ctrl+A for all, drag to move)"
-msgstr "Selezione (Ctrl+A tutto, trascina per spostare)"
+msgid "Select (Ctrl+A for all, drag to move, handles to resize)"
+msgstr ""
+"Selezione (Ctrl+A tutto, trascina per spostare, maniglie per ridimensionare)"
 
 #: quickpaint.c:24
 msgid "Pencil"
@@ -50,180 +53,180 @@ msgstr "Rettangolo (Maiusc: quadrato)"
 msgid "Ellipse (Shift: circle)"
 msgstr "Ellisse (Maiusc: cerchio)"
 
-#: quickpaint.c:126 quickpaint.c:1004
+#: quickpaint.c:131 quickpaint.c:1095
 msgid "Untitled"
 msgstr "Senza titolo"
 
-#: quickpaint.c:145
+#: quickpaint.c:150
 #, c-format
 msgid "    selection %d × %d"
 msgstr "    selezione %d × %d"
 
-#: quickpaint.c:862
+#: quickpaint.c:953
 msgid "Could not open the image"
 msgstr "Impossibile aprire l'immagine"
 
-#: quickpaint.c:916
+#: quickpaint.c:1007
 msgid "Could not save the image"
 msgstr "Impossibile salvare l'immagine"
 
-#: quickpaint.c:947
+#: quickpaint.c:1038
 msgid "Images"
 msgstr "Immagini"
 
-#: quickpaint.c:955
+#: quickpaint.c:1046
 msgid "Save As"
 msgstr "Salva come"
 
-#: quickpaint.c:957
+#: quickpaint.c:1048
 msgid "Untitled.png"
 msgstr "Senza titolo.png"
 
-#: quickpaint.c:983
+#: quickpaint.c:1074
 msgid "Open Image"
 msgstr "Apri immagine"
 
-#: quickpaint.c:1005
+#: quickpaint.c:1096
 #, c-format
 msgid "Save changes to “%s”?"
 msgstr "Salvare le modifiche a «%s»?"
 
-#: quickpaint.c:1007
+#: quickpaint.c:1098
 msgid "Cancel"
 msgstr "Annulla"
 
-#: quickpaint.c:1007
+#: quickpaint.c:1098
 msgid "Don’t Save"
 msgstr "Non salvare"
 
-#: quickpaint.c:1007 quickpaint.c:1299
+#: quickpaint.c:1098 quickpaint.c:1390
 msgid "Save"
 msgstr "Salva"
 
-#: quickpaint.c:1210
+#: quickpaint.c:1301
 msgid "Color 2"
 msgstr "Colore 2"
 
-#: quickpaint.c:1210
+#: quickpaint.c:1301
 msgid "Color 1"
 msgstr "Colore 1"
 
-#: quickpaint.c:1292
+#: quickpaint.c:1383
 msgid "New (Ctrl+N)"
 msgstr "Nuovo (Ctrl+N)"
 
-#: quickpaint.c:1293
+#: quickpaint.c:1384
 msgid "Open (Ctrl+O)"
 msgstr "Apri (Ctrl+O)"
 
-#: quickpaint.c:1294
+#: quickpaint.c:1385
 msgid "Save (Ctrl+S)"
 msgstr "Salva (Ctrl+S)"
 
-#: quickpaint.c:1295
+#: quickpaint.c:1386
 msgid "Undo (Ctrl+Z)"
 msgstr "Annulla (Ctrl+Z)"
 
-#: quickpaint.c:1296
+#: quickpaint.c:1387
 msgid "Redo (Ctrl+Y)"
 msgstr "Ripeti (Ctrl+Y)"
 
-#: quickpaint.c:1298
+#: quickpaint.c:1389
 msgid "New"
 msgstr "Nuovo"
 
-#: quickpaint.c:1298
+#: quickpaint.c:1389
 msgid "Open…"
 msgstr "Apri…"
 
-#: quickpaint.c:1299
+#: quickpaint.c:1390
 msgid "Save As…"
 msgstr "Salva come…"
 
-#: quickpaint.c:1301
+#: quickpaint.c:1392
 msgid "Cut"
 msgstr "Taglia"
 
-#: quickpaint.c:1301
+#: quickpaint.c:1392
 msgid "Copy"
 msgstr "Copia"
 
-#: quickpaint.c:1302
+#: quickpaint.c:1393
 msgid "Paste"
 msgstr "Incolla"
 
-#: quickpaint.c:1302
+#: quickpaint.c:1393
 msgid "Select All"
 msgstr "Seleziona tutto"
 
-#: quickpaint.c:1303
+#: quickpaint.c:1394
 msgid "Delete Selection"
 msgstr "Elimina selezione"
 
-#: quickpaint.c:1304
+#: quickpaint.c:1395
 msgid "Crop to Selection"
 msgstr "Ritaglia alla selezione"
 
-#: quickpaint.c:1305
+#: quickpaint.c:1396
 msgid "Rotate Right"
 msgstr "Ruota a destra"
 
-#: quickpaint.c:1305
+#: quickpaint.c:1396
 msgid "Rotate Left"
 msgstr "Ruota a sinistra"
 
-#: quickpaint.c:1306
+#: quickpaint.c:1397
 msgid "Flip Horizontally"
 msgstr "Specchia orizzontalmente"
 
-#: quickpaint.c:1307
+#: quickpaint.c:1398
 msgid "Flip Vertically"
 msgstr "Capovolgi verticalmente"
 
-#: quickpaint.c:1308
+#: quickpaint.c:1399
 msgid "Zoom In"
 msgstr "Ingrandisci"
 
-#: quickpaint.c:1308
+#: quickpaint.c:1399
 msgid "Zoom Out"
 msgstr "Riduci"
 
-#: quickpaint.c:1309
+#: quickpaint.c:1400
 msgid "Actual Size"
 msgstr "Dimensione reale"
 
-#: quickpaint.c:1310
+#: quickpaint.c:1401
 msgid "Quit"
 msgstr "Esci"
 
-#: quickpaint.c:1342
+#: quickpaint.c:1433
 msgid "Size of brush, eraser, lines and shapes"
 msgstr "Spessore di pennello, gomma, linee e forme"
 
-#: quickpaint.c:1347
+#: quickpaint.c:1438
 msgid "Outline"
 msgstr "Contorno"
 
-#: quickpaint.c:1347
+#: quickpaint.c:1438
 msgid "Outline + fill"
 msgstr "Contorno + riempimento"
 
-#: quickpaint.c:1348
+#: quickpaint.c:1439
 msgid "Fill only"
 msgstr "Solo riempimento"
 
-#: quickpaint.c:1349
+#: quickpaint.c:1440
 msgid "Shapes: outline in color 1, fill in color 2"
 msgstr "Forme: contorno col colore 1, riempimento col colore 2"
 
-#: quickpaint.c:1371
+#: quickpaint.c:1462
 msgid "Color 2 (right click, eraser, background) - click to change"
 msgstr "Colore 2 (clic destro, gomma, sfondo) - clic per cambiarlo"
 
-#: quickpaint.c:1372
+#: quickpaint.c:1463
 msgid "Color 1 (left click) - click to change"
 msgstr "Colore 1 (clic sinistro) - clic per cambiarlo"
 
-#: quickpaint.c:1427
+#: quickpaint.c:1518
 msgid "Type and press Enter"
 msgstr "Scrivi e premi Invio"

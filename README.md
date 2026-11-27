@@ -10,7 +10,8 @@ program and nothing more. One C file on GTK 4, a ~90 KB binary, no dependencies 
   squares and circles. One size setting for brush, eraser, lines and shapes.
 - **Colors**: a 20-color palette (left click → color 1, right click → color 2); click the two large swatches to open
   the GNOME color chooser.
-- **Selection**: drag inside it to move it (the hole is filled with color 2), `Ctrl+C/X/V` with the system clipboard
+- **Selection**: drag inside it to move it (the hole is filled with color 2), drag the handles on its corners and
+  edges to stretch it (Shift on a corner keeps the proportions), `Ctrl+C/X/V` with the system clipboard
   (images to and from other apps), `Delete` clears it, `Esc` drops it, `Ctrl+A` selects all. Pasting an image larger
   than the sheet grows the sheet.
 - **Image**: resize by dragging the handles on the right, bottom and corner; crop to selection, rotate by 90°, flip

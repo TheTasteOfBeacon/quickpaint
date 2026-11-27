@@ -21,11 +21,15 @@
 
 enum { T_SELECT, T_PENCIL, T_BRUSH, T_ERASER, T_FILL, T_PICKER, T_TEXT, T_LINE, T_RECT, T_ELLIPSE, T_N };
 static const char *tool_tip[T_N] = {
-  N_("Select (Ctrl+A for all, drag to move)"), N_("Pencil"), N_("Brush"), N_("Eraser (color 2)"),
+  N_("Select (Ctrl+A for all, drag to move, handles to resize)"), N_("Pencil"), N_("Brush"), N_("Eraser (color 2)"),
   N_("Fill"), N_("Color picker"), N_("Text"), N_("Line (Shift: 45° steps)"),
   N_("Rectangle (Shift: square)"), N_("Ellipse (Shift: circle)"),
 };
 enum { R_W = 1, R_H = 2 };
+enum { H_L = 1, H_R = 2, H_T = 4, H_B = 8 }; /* sides moved by a selection handle */
+static const int SEL_HANDLES[8] = {H_L | H_T, H_T, H_R | H_T, H_R, H_R | H_B, H_B, H_L | H_B, H_L};
+static gboolean sel_handles_shown(void);
+static void sel_handle_pos(int h, double *x, double *y);
 enum { P_NONE, P_NEW, P_OPEN, P_CLOSE };
 
 typedef struct { int x, y; gboolean full; cairo_surface_t *before, *after; } Undo;
@@ -44,6 +48,7 @@ static struct {
   gboolean sel, floating, moving, marquee; int sx, sy, sw, sh, ox, oy;
   cairo_surface_t *sel_img; GdkTexture *sel_tex;
   int resize, rw, rh;
+  int shandle, ax, ay, aw, ah;          /* selection handle being dragged, rectangle before the drag */
   int text_x, text_y, text_btn;
   GPtrArray *undo, *redo; gsize undo_bytes;
   GFile *file, *pending_file; gboolean modified; int pending;
@@ -257,9 +262,27 @@ static void drop_floating(void) {
   S.floating = FALSE;
 }
 
+/* The floating selection at its current size: the handles stretch it (nearest neighbour, like the preview). */
+static cairo_surface_t *sel_scaled(void) {
+  int w = cairo_image_surface_get_width(S.sel_img), h = cairo_image_surface_get_height(S.sel_img);
+  if (w == S.sw && h == S.sh) return cairo_surface_reference(S.sel_img);
+  cairo_surface_t *d = surf_new(S.sw, S.sh);
+  cairo_t *cr = cairo_create(d);
+  cairo_scale(cr, (double)S.sw / w, (double)S.sh / h);
+  cairo_set_source_surface(cr, S.sel_img, 0, 0);
+  cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
+  cairo_pattern_set_extend(cairo_get_source(cr), CAIRO_EXTEND_PAD);
+  cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+  cairo_paint(cr);
+  cairo_destroy(cr);
+  return d;
+}
+
 static void commit_sel(void) {
   if (S.floating) {
-    surf_put(S.img, S.sel_img, S.sx, S.sy, CAIRO_OPERATOR_OVER);
+    cairo_surface_t *s = sel_scaled();
+    surf_put(S.img, s, S.sx, S.sy, CAIRO_OPERATOR_OVER);
+    cairo_surface_destroy(s);
     touch(S.sx, S.sy, S.sx + S.sw, S.sy + S.sh);
     drop_floating();
     op_end();
@@ -508,12 +531,9 @@ static void delete_sel(void) {
 
 static gboolean copy_sel(void) {
   if (!S.sel) return FALSE;
-  GdkTexture *t = S.floating ? g_object_ref(S.sel_tex) : NULL;
-  if (!t) {
-    cairo_surface_t *c = surf_crop(S.img, S.sx, S.sy, S.sw, S.sh);
-    t = surf_texture(c);
-    cairo_surface_destroy(c);
-  }
+  cairo_surface_t *c = S.floating ? sel_scaled() : surf_crop(S.img, S.sx, S.sy, S.sw, S.sh);
+  GdkTexture *t = surf_texture(c);
+  cairo_surface_destroy(c);
   gdk_clipboard_set_texture(gtk_widget_get_clipboard(S.win), t);
   g_object_unref(t);
   return TRUE;
@@ -622,6 +642,14 @@ static void canvas_snapshot(GtkWidget *w, GtkSnapshot *s) {
     graphene_rect_inset(&m, -1, -1);
     border(s, m, (GdkRGBA){0, 0, 0, 1});
   }
+  if (sel_handles_shown())
+    for (int i = 0; i < 8; i++) {
+      double hx, hy;
+      sel_handle_pos(SEL_HANDLES[i], &hx, &hy);
+      graphene_rect_t hr = GRAPHENE_RECT_INIT(hx - 3, hy - 3, 7, 7);
+      gtk_snapshot_append_color(s, &(GdkRGBA){1, 1, 1, 1}, &hr);
+      border(s, hr, (GdkRGBA){0, 0, 0, 1});
+    }
   GdkRGBA fg;
   gtk_widget_get_color(w, &fg);
   float hw = S.W * z, hh = S.H * z, k = HANDLE - 2;
@@ -646,14 +674,61 @@ static int hit_handle(double x, double y) {
   return 0;
 }
 
+/* Selection handles: corners and edge midpoints, just outside the marquee. */
+static gboolean sel_handles_shown(void) {
+  return S.tool == T_SELECT && S.sel && !S.marquee && S.sw > 0 && S.sh > 0;
+}
+
+static void sel_handle_pos(int h, double *x, double *y) {
+  double z = S.zoom, l = S.sx * z - 1, t = S.sy * z - 1, r = (S.sx + S.sw) * z + 1, b = (S.sy + S.sh) * z + 1;
+  *x = h & H_L ? l : h & H_R ? r : (l + r) / 2;
+  *y = h & H_T ? t : h & H_B ? b : (t + b) / 2;
+}
+
+static int sel_handle_at(double x, double y) {
+  if (!sel_handles_shown()) return 0;
+  for (int i = 0; i < 8; i++) {
+    double hx, hy;
+    sel_handle_pos(SEL_HANDLES[i], &hx, &hy);
+    if (fabs(x - hx) <= 6 && fabs(y - hy) <= 6) return SEL_HANDLES[i];
+  }
+  return 0;
+}
+
+/* Drag of a selection handle to (px, py) in image coordinates; Shift on a corner keeps the proportions. */
+static void sel_resize(double px, double py, gboolean keep) {
+  int h = S.shandle, x0 = S.ax, y0 = S.ay, x1 = S.ax + S.aw, y1 = S.ay + S.ah;
+  int ix = (int)lround(px), iy = (int)lround(py);
+  if (h & H_L) x0 = MIN(ix, x1 - 1);
+  if (h & H_R) x1 = MAX(ix, x0 + 1);
+  if (h & H_T) y0 = MIN(iy, y1 - 1);
+  if (h & H_B) y1 = MAX(iy, y0 + 1);
+  if (keep && (h & (H_L | H_R)) && (h & (H_T | H_B))) {
+    double k = MAX((double)(x1 - x0) / S.aw, (double)(y1 - y0) / S.ah);
+    int w = MAX(1, (int)lround(S.aw * k)), hh = MAX(1, (int)lround(S.ah * k));
+    if (h & H_L) x0 = x1 - w; else x1 = x0 + w;
+    if (h & H_T) y0 = y1 - hh; else y1 = y0 + hh;
+  }
+  S.sx = x0; S.sy = y0;
+  S.sw = MIN(x1 - x0, 30000); S.sh = MIN(y1 - y0, 30000);
+  gtk_widget_queue_draw(S.canvas);
+}
+
 static gboolean in_sel(int ix, int iy) {
   return S.sel && ix >= S.sx && iy >= S.sy && ix < S.sx + S.sw && iy < S.sy + S.sh;
 }
 
 static void update_cursor(void) {
   const char *c = "crosshair";
-  int h = S.resize ? S.resize : hit_handle(S.mx, S.my);
-  if (h == (R_W | R_H)) c = "se-resize";
+  int sh = S.shandle ? S.shandle : S.resize ? 0 : sel_handle_at(S.mx, S.my);
+  int h = sh ? 0 : S.resize ? S.resize : hit_handle(S.mx, S.my);
+  if (sh) {
+    static const char *names[16] = {
+      [H_L | H_T] = "nw-resize", [H_T] = "n-resize", [H_R | H_T] = "ne-resize", [H_R] = "e-resize",
+      [H_R | H_B] = "se-resize", [H_B] = "s-resize", [H_L | H_B] = "sw-resize", [H_L] = "w-resize",
+    };
+    c = names[sh];
+  } else if (h == (R_W | R_H)) c = "se-resize";
   else if (h == R_W) c = "e-resize";
   else if (h == R_H) c = "s-resize";
   else if (S.tool == T_SELECT && in_sel((int)floor(S.mx / S.zoom), (int)floor(S.my / S.zoom))) c = "move";
@@ -681,6 +756,13 @@ static void drag_begin(GtkGestureDrag *g, double x, double y, gpointer _) {
   gboolean in = ix >= 0 && iy >= 0 && ix < S.W && iy < S.H;
   S.x0 = S.lx = ix; S.y0 = S.ly = iy;
   S.drawing = TRUE;
+  int sh = sel_handle_at(x, y);
+  if (sh) {
+    if (!S.floating) lift();
+    S.shandle = sh;
+    S.ax = S.sx; S.ay = S.sy; S.aw = S.sw; S.ah = S.sh;
+    return;
+  }
   if ((S.resize = hit_handle(x, y))) {
     commit_sel();
     S.rw = S.W; S.rh = S.H;
@@ -738,6 +820,11 @@ static void drag_update(GtkGestureDrag *g, double ox, double oy, gpointer _) {
     return;
   }
   gboolean shift = gtk_event_controller_get_current_event_state(GTK_EVENT_CONTROLLER(g)) & GDK_SHIFT_MASK;
+  if (S.shandle) {
+    sel_resize(x / S.zoom, y / S.zoom, shift);
+    update_status();
+    return;
+  }
   switch (S.tool) {
   case T_SELECT:
     if (S.moving) { S.sx = ix - S.ox; S.sy = iy - S.oy; }
@@ -768,7 +855,11 @@ static void drag_end(GtkGestureDrag *g, double ox, double oy, gpointer _) {
     update_status();
     return;
   }
-  if (S.tool == T_SELECT) {
+  if (S.shandle) {
+    S.shandle = 0;
+    S.cursor = NULL;
+    update_cursor();
+  } else if (S.tool == T_SELECT) {
     if (S.moving) S.moving = FALSE;
     else {
       S.marquee = FALSE;
@@ -1469,7 +1560,9 @@ int main(int argc, char **argv) {
   textdomain(GETTEXT_PACKAGE);
   /* Software renderer: the window is ready in ~80 ms instead of ~280 (starting Vulkan/GL on NVIDIA costs
    * ~200 ms), and a 2D canvas redrawn only where it changes does not need the GPU. GSK_RENDERER=vulkan to override. */
-  g_setenv("GSK_RENDERER", "cairo", FALSE);
+  const char *backend = g_getenv("GDK_BACKEND");
+  if (!backend || !strstr(backend, "broadway")) /* Broadway needs its own renderer */
+    g_setenv("GSK_RENDERER", "cairo", FALSE);
   S.app = gtk_application_new(APP_ID, G_APPLICATION_NON_UNIQUE | G_APPLICATION_HANDLES_OPEN);
   g_signal_connect(S.app, "activate", G_CALLBACK(activate), NULL);
   g_signal_connect(S.app, "open", G_CALLBACK(app_open), NULL);
