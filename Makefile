@@ -1,6 +1,6 @@
 # Quick Paint
 #   make && sudo make install                       (installs to /usr/local)
-#   make PREFIX=~/.local && make PREFIX=~/.local install   (per user, no sudo)
+#   make PREFIX=$HOME/.local && make PREFIX=$HOME/.local install   (per user, no sudo)
 #   packaging: make PREFIX=/usr && make PREFIX=/usr DESTDIR="$pkgdir" install
 
 APP       = quickpaint

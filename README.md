@@ -51,7 +51,7 @@ Needs `gtk4`; to build, also `base-devel`, `pkgconf` and `gettext` (on Arch). An
 ```sh
 git clone https://github.com/TheTasteOfBeacon/quickpaint && cd quickpaint
 make && sudo make install                               # /usr/local
-make PREFIX=~/.local && make PREFIX=~/.local install    # or per user, no sudo
+make PREFIX=$HOME/.local && make PREFIX=$HOME/.local install  # or per user, no sudo
 ```
 `make uninstall` (with the same `PREFIX`) removes it.
 
